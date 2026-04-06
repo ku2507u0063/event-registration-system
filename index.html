@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Registration</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+        }
+
+        .container {
+            width: 320px;
+            margin: 100px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            margin: 10px;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px;
+            background: #4facfe;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 10px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🎉 College Event Registration</h2>
+
+    <form id="form">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="text" id="event" placeholder="Event Name" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    console.log("Form submitted"); // debug
+
+    const name = document.getElementById("name").value;
+    const event = document.getElementById("event").value;
+
+    fetch("http://localhost:3000/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name: name,
+            event: event
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log("Response:", data);
+        document.getElementById("message").innerText = data.message;
+
+        // Clear form after success
+        document.getElementById("form").reset();
+    })
+    .catch(error => {
+        console.log("Error:", error);
+        document.getElementById("message").innerText = "❌ Something went wrong!";
+    });
+});
+</script>
+
+</body>
+</html>
